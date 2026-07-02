@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สหกรณ์ออมทรัพย์กรมวิชาการเกษตร จำกัด</title>
+<meta name="description" content="ข่าวสาร ประกาศ และบริการของสหกรณ์ออมทรัพย์กรมวิชาการเกษตร จำกัด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- Hero ข่าวเด่น -->
+<section class="hero-section container">
+  <div class="hero" id="hero">
+    <div class="scrim"></div>
+    <div class="hero-body"><div class="spinner"></div></div>
+  </div>
+</section>
+
+<!-- ข่าวล่าสุด -->
+<section class="container" style="padding-top:34px;">
+  <div class="section-head">
+    <div class="section-title"><span class="bar"></span><h2>ข่าวล่าสุด</h2></div>
+    <a class="btn btn-outline btn-sm" href="news.html">ดูข่าวทั้งหมด →</a>
+  </div>
+  <div class="news-grid" id="latestNews"><div class="spinner"></div></div>
+</section>
+
+<!-- ประกาศสำคัญ + บริการ -->
+<section class="container" style="padding:38px 5vw 56px;">
+  <div class="home-split">
+    <div class="panel">
+      <h3><span class="bar"></span>ประกาศสำคัญ</h3>
+      <div class="notice-list" id="noticeList"><div class="spinner"></div></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3><span class="bar" style="background:var(--sky);"></span>บริการของสหกรณ์</h3>
+        <div class="service-cards">
+          <a class="service-card" href="services.html"><span class="ic">🏦</span><span class="t">บริการเงินฝาก</span><span class="s">ออมทรัพย์ ออมทรัพย์พิเศษ ดอกเบี้ยสูง</span></a>
+          <a class="service-card" href="services.html"><span class="ic">💰</span><span class="t">บริการเงินกู้</span><span class="s">เงินกู้สามัญ ฉุกเฉิน และพิเศษ</span></a>
+          <a class="service-card" href="downloads.html"><span class="ic">📄</span><span class="t">แบบฟอร์มเอกสาร</span><span class="s">ดาวน์โหลดแบบฟอร์มทุกประเภท</span></a>
+          <a class="service-card" href="contact.html"><span class="ic">📞</span><span class="t">ติดต่อสอบถาม</span><span class="s">ช่องทางติดต่อและเวลาทำการ</span></a>
+        </div>
+        <div class="member-cta">
+          <span class="t">ระบบสมาชิกออนไลน์</span>
+          <p>ตรวจสอบยอดหุ้น เงินฝาก หนี้เงินกู้ และยืนยันยอดประจำปี ได้ด้วยตนเอง</p>
+          <a class="btn btn-gold btn-sm" href="#" id="memberLoginBtn" target="_blank" rel="noopener">เข้าสู่ระบบสมาชิก →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

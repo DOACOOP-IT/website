@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ระบบจัดการข่าว | สหกรณ์ออมทรัพย์กรมวิชาการเกษตร จำกัด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="page-main container">
+
+  <!-- กล่องล็อกอิน -->
+  <div id="loginView" hidden>
+    <div class="panel login-card">
+      <h3><span class="bar"></span>เข้าสู่ระบบเจ้าหน้าที่</h3>
+      <div id="mockNotice" class="form-hint" style="margin-bottom:12px;" hidden>
+        ⚠️ ยังไม่ได้ตั้งค่า API_URL — เข้าได้ในโหมดตัวอย่าง (ข้อมูลจะไม่ถูกบันทึกจริง)
+      </div>
+      <form id="loginForm">
+        <div class="form-field">
+          <label for="loginUser">ชื่อผู้ใช้</label>
+          <input id="loginUser" autocomplete="username" required>
+        </div>
+        <div class="form-field">
+          <label for="loginPass">รหัสผ่าน</label>
+          <input id="loginPass" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;" id="loginBtn">เข้าสู่ระบบ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- แผงจัดการ -->
+  <div id="adminView" hidden>
+    <div class="admin-topbar">
+      <div class="section-title"><span class="bar"></span><h2>ระบบจัดการข่าวและเอกสาร</h2></div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:13px;color:var(--muted);" id="adminUser"></span>
+        <button class="btn btn-outline btn-sm" id="logoutBtn">ออกจากระบบ</button>
+      </div>
+    </div>
+    <div id="mockBanner" class="form-hint" style="margin-bottom:14px;padding:10px 14px;background:rgba(255,178,54,0.15);border-radius:12px;color:var(--gold-dark);" hidden>
+      โหมดตัวอย่าง: ยังไม่ได้เชื่อมต่อ API การเพิ่ม/แก้ไข/ลบจะไม่ถูกบันทึกจริง
+    </div>
+
+    <div class="admin-tabs" style="margin-bottom:18px;">
+      <button class="cat-chip active" id="tabNews">📰 ข่าว/ประกาศ</button>
+      <button class="cat-chip" id="tabDl">📄 เอกสารดาวน์โหลด</button>
+    </div>
+
+    <!-- แท็บข่าว -->
+    <div id="newsTab">
+      <div class="admin-topbar">
+        <span style="font-size:13.5px;color:var(--muted);" id="newsTotal"></span>
+        <button class="btn btn-primary btn-sm" id="btnNewNews">+ เพิ่มข่าวใหม่</button>
+      </div>
+      <div class="panel" id="newsFormPanel" hidden>
+        <h3><span class="bar"></span><span id="newsFormTitle">เพิ่มข่าวใหม่</span></h3>
+        <form id="newsForm">
+          <input type="hidden" id="fId">
+          <div class="form-field">
+            <label for="fTitle">หัวข้อข่าว *</label>
+            <input id="fTitle" required>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fCategory">หมวด *</label>
+              <select id="fCategory" required></select>
+            </div>
+            <div class="form-field">
+              <label for="fDate">วันที่ *</label>
+              <input id="fDate" type="date" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fAuthor">หน่วยงาน/ผู้เขียน</label>
+              <input id="fAuthor" placeholder="เช่น ฝ่ายประชาสัมพันธ์">
+            </div>
+            <div class="form-field">
+              <label for="fFeatured">แสดงเป็นข่าวเด่นหน้าแรก</label>
+              <select id="fFeatured"><option value="">ไม่แสดง</option><option value="1">แสดงในสไลด์ข่าวเด่น</option></select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="fExcerpt">สรุปย่อ (แสดงบนการ์ดข่าว) *</label>
+            <textarea id="fExcerpt" style="min-height:70px;" required></textarea>
+          </div>
+          <div class="form-field">
+            <label for="fContent">เนื้อหาข่าวเต็ม *</label>
+            <textarea id="fContent" required></textarea>
+            <span class="form-hint">ขึ้นบรรทัดใหม่เพื่อแบ่งย่อหน้า</span>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fImageFile">รูปภาพประกอบ</label>
+              <input id="fImageFile" type="file" accept="image/*">
+              <span class="form-hint" id="imgHint">เลือกไฟล์รูปเพื่ออัปโหลด หรือวางลิงก์รูปในช่องด้านขวา</span>
+            </div>
+            <div class="form-field">
+              <label for="fImage">ลิงก์รูปภาพ (URL)</label>
+              <input id="fImage" placeholder="https://...">
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <button class="btn btn-primary" type="submit" id="btnSaveNews">บันทึกข่าว</button>
+            <button class="btn btn-outline" type="button" id="btnCancelNews">ยกเลิก</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel" style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead><tr><th style="width:100px;">วันที่</th><th>หัวข้อ</th><th style="width:140px;">หมวด</th><th style="width:70px;">ข่าวเด่น</th><th style="width:130px;"></th></tr></thead>
+          <tbody id="newsRows"><tr><td colspan="5"><div class="spinner"></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- แท็บเอกสาร -->
+    <div id="dlTab" hidden>
+      <div class="admin-topbar">
+        <span style="font-size:13.5px;color:var(--muted);" id="dlTotal"></span>
+        <button class="btn btn-primary btn-sm" id="btnNewDl">+ เพิ่มเอกสาร</button>
+      </div>
+      <div class="panel" id="dlFormPanel" hidden>
+        <h3><span class="bar"></span>เพิ่มเอกสาร</h3>
+        <form id="dlForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="dTitle">ชื่อเอกสาร *</label>
+              <input id="dTitle" required>
+            </div>
+            <div class="form-field">
+              <label for="dCategory">หมวดเอกสาร *</label>
+              <input id="dCategory" list="dlCats" placeholder="เช่น แบบฟอร์มเงินกู้" required>
+              <datalist id="dlCats"></datalist>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="dUrl">ลิงก์ไฟล์ (URL) *</label>
+            <input id="dUrl" placeholder="https://drive.google.com/..." required>
+            <span class="form-hint">อัปโหลดไฟล์ขึ้น Google Drive แล้วเปิดสิทธิ์ "ทุกคนที่มีลิงก์" จากนั้นวางลิงก์ที่นี่</span>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <button class="btn btn-primary" type="submit">บันทึกเอกสาร</button>
+            <button class="btn btn-outline" type="button" id="btnCancelDl">ยกเลิก</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel" style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead><tr><th style="width:160px;">หมวด</th><th>ชื่อเอกสาร</th><th style="width:110px;">วันที่</th><th style="width:80px;"></th></tr></thead>
+          <tbody id="dlRows"><tr><td colspan="4"><div class="spinner"></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

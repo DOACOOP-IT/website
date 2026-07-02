@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข่าวประชาสัมพันธ์ | สหกรณ์ออมทรัพย์กรมวิชาการเกษตร จำกัด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="page-main container">
+  <div class="breadcrumb"><a href="index.html">หน้าแรก</a> › ข่าวประชาสัมพันธ์</div>
+  <div class="section-head">
+    <div class="section-title"><span class="bar"></span><h2>ข่าวและประกาศ</h2><span class="count" id="newsCount"></span></div>
+    <div class="search-box">
+      <span class="icon">⌕</span>
+      <input id="searchInput" placeholder="ค้นหาข่าว...">
+    </div>
+  </div>
+  <div class="filter-row" id="catFilter" style="margin-bottom:24px;"></div>
+  <div class="news-grid" id="newsGrid"><div class="spinner"></div></div>
+  <div class="empty-box" id="emptyBox" style="display:none;">ไม่พบข่าวในหมวด/คำค้นนี้ — ลองเลือกหมวด “ทั้งหมด” หรือใช้คำอื่นดูอีกครั้ง</div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/news.js"></script>
+</body>
+</html>
