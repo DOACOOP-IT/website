@@ -25,7 +25,11 @@
       </div>
       <div class="contact-item">
         <span class="ic">📞</span>
-        <span><span class="l">โทรศัพท์</span><span id="cPhone"></span></span>
+        <span><span class="l">เบอร์กลาง</span><span id="cPhone"></span></span>
+      </div>
+      <div class="contact-item">
+        <span class="ic">📠</span>
+        <span><span class="l">โทรสาร</span><span id="cFax"></span></span>
       </div>
       <div class="contact-item">
         <span class="ic">✉️</span>
@@ -36,6 +40,10 @@
         <span><span class="l">เวลาทำการ</span><span id="cHours"></span></span>
       </div>
       <div class="contact-item">
+        <span class="ic">💬</span>
+        <span><span class="l">โซเชียล</span><span id="cSocial" style="display:flex;gap:14px;flex-wrap:wrap;"></span></span>
+      </div>
+      <div class="contact-item">
         <span class="ic">👤</span>
         <span><span class="l">ระบบสมาชิกออนไลน์</span><a id="cMember" href="#" target="_blank" rel="noopener">เข้าสู่ระบบสมาชิก →</a></span>
       </div>
@@ -44,6 +52,17 @@
       <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="แผนที่สำนักงานสหกรณ์"></iframe>
     </div>
   </div>
+
+  <section style="margin-top:32px;">
+    <div class="section-title" style="margin-bottom:16px;"><span class="bar"></span><h2 style="font-size:20px;">เบอร์ติดต่อแต่ละฝ่าย</h2></div>
+    <div class="panel" style="overflow-x:auto;padding:8px 0;">
+      <table class="admin-table" style="min-width:520px;">
+        <thead><tr><th style="padding-left:22px;">ฝ่าย/ส่วนงาน</th><th>เบอร์ต่อ</th><th>มือถือ</th></tr></thead>
+        <tbody id="deptRows"></tbody>
+      </table>
+    </div>
+    <p class="form-hint" style="margin-top:10px;">โทรเบอร์กลาง <span id="cPhone2"></span> แล้วกดต่อหมายเลขภายในของฝ่ายที่ต้องการ</p>
+  </section>
 </main>
 
 <div id="site-footer"></div>

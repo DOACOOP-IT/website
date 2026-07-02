@@ -85,6 +85,11 @@ function renderFooter() {
         <span><span class="dot"></span>โทร. ${CONFIG.PHONE}</span>
         <span><span class="dot"></span>${CONFIG.EMAIL}</span>
         <span><span class="dot"></span>${CONFIG.OFFICE_HOURS}</span>
+        <span style="margin-top:8px;gap:12px;">
+          <a href="${CONFIG.SOCIAL.facebook}" target="_blank" rel="noopener" title="Facebook" style="font-weight:700;">f</a>
+          <a href="${CONFIG.SOCIAL.youtube}" target="_blank" rel="noopener" title="YouTube" style="font-weight:700;">▶</a>
+          <a href="${CONFIG.SOCIAL.line}" target="_blank" rel="noopener" title="LINE ${CONFIG.SOCIAL.lineId}" style="font-weight:700;">LINE</a>
+        </span>
       </div>
     </div>
     <div class="copy">© ${y} ${CONFIG.ORG_NAME} · สงวนลิขสิทธิ์</div>

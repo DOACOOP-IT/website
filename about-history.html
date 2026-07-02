@@ -8,6 +8,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+  .timeline { position: relative; margin: 8px 0 0 8px; padding-left: 28px; border-left: 2px solid rgba(5,108,142,0.25); }
+  .tl-item { position: relative; padding: 0 0 26px; }
+  .tl-item:last-child { padding-bottom: 4px; }
+  .tl-item .yr { position: absolute; left: -37px; top: 0; width: 54px; height: 54px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; box-shadow: 0 8px 18px rgba(5,108,142,0.3); }
+  .tl-item .card { margin-left: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 20px; }
+  .tl-item .card h3 { margin: 0 0 6px; font-size: 16px; color: var(--primary-dark); }
+  .tl-item .card p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--text); }
+</style>
 </head>
 <body>
 <div id="site-header"></div>
@@ -15,8 +24,49 @@
 <main class="page-main container">
   <div class="breadcrumb"><a href="index.html">หน้าแรก</a> › เกี่ยวกับสหกรณ์ › ประวัติสหกรณ์</div>
   <h1 class="page-title">ประวัติสหกรณ์</h1>
-  <p class="page-sub">ความเป็นมาและพัฒนาการของสหกรณ์ออมทรัพย์กรมวิชาการเกษตร จำกัด</p>
-  <div class="stub-box"><div class="ic">🚧</div>เนื้อหาส่วนนี้อยู่ระหว่างจัดทำ จะเปิดให้บริการในเฟสถัดไป<br>ระหว่างนี้สามารถดูข้อมูลได้ที่ <a href="https://www.doacoop.com" target="_blank" rel="noopener">เว็บไซต์เดิม</a></div>
+  <p class="page-sub">ความเป็นมาของสหกรณ์ออมทรัพย์กรมวิชาการเกษตร จำกัด</p>
+
+  <div class="article-wrap" style="max-width:860px;">
+    <div class="panel" style="margin-bottom:26px;">
+      <p style="margin:0;font-size:15.5px;line-height:1.85;">
+        สหกรณ์ออมทรัพย์กรมวิชาการเกษตร จำกัด จดทะเบียนจัดตั้งอย่างเป็นทางการเมื่อ
+        <strong>วันที่ 28 พฤษภาคม พ.ศ. 2519</strong> ทะเบียนเลขที่ <strong>กพธ.32/2519</strong>
+        โดยมีวัตถุประสงค์เพื่อส่งเสริมการออมทรัพย์และให้บริการเงินกู้แก่สมาชิก
+        ด้วยความมั่นคง โปร่งใส และเป็นธรรม ตามหลักการและอุดมการณ์สหกรณ์
+      </p>
+    </div>
+
+    <div class="section-title" style="margin-bottom:20px;"><span class="bar"></span><h2 style="font-size:20px;">ลำดับความเป็นมา</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="yr">ก่อน<br>2515</span>
+        <div class="card">
+          <h3>จุดเริ่มต้นจากกองทุนสวัสดิการ</h3>
+          <p>กรมการข้าวจัดตั้งกองทุนสวัสดิการเพื่อให้ข้าราชการกู้ยืมเงิน ทดแทนการกู้เงินนอกระบบที่มีดอกเบี้ยสูง อันเป็นแนวคิดตั้งต้นของการช่วยเหลือกันทางการเงินในหมู่ข้าราชการ</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="yr">2515</span>
+        <div class="card">
+          <h3>สถาปนากรมวิชาการเกษตร</h3>
+          <p>มีการรวมกรมการข้าวและกรมกสิกรรมเข้าด้วยกัน สถาปนาขึ้นเป็น “กรมวิชาการเกษตร”</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="yr">2519</span>
+        <div class="card">
+          <h3>จัดตั้งสหกรณ์ออมทรัพย์</h3>
+          <p>อธิบดีกรมวิชาการเกษตร ดร.ประกอบ กาญจนศูนย์ ได้ดำริให้จัดตั้งสหกรณ์ออมทรัพย์กรมวิชาการเกษตร จำกัด และจดทะเบียนอย่างเป็นทางการเมื่อวันที่ 28 พฤษภาคม 2519 ทะเบียนเลขที่ กพธ.32/2519</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:28px;background:linear-gradient(150deg, rgba(5,108,142,0.06), rgba(255,255,255,0.9));">
+      <h3 style="margin:0 0 8px;font-size:16px;color:var(--primary-dark);"><span class="bar" style="background:var(--gold);"></span> อุดมการณ์สหกรณ์</h3>
+      <p style="margin:0;font-size:14.5px;line-height:1.8;">ส่งเสริมการช่วยเหลือตนเองและช่วยเหลือซึ่งกันและกัน ในหมู่สมาชิก เพื่อประโยชน์ทางเศรษฐกิจและสังคมของสมาชิกโดยรวม</p>
+    </div>
+    <p class="form-hint" style="margin-top:16px;">ข้อมูลอ้างอิงจากเว็บไซต์เดิมของสหกรณ์ — รายละเอียดเพิ่มเติมดูได้ที่ <a href="https://doacoop.com/about-us/history/" target="_blank" rel="noopener">หน้าประวัติสหกรณ์ (เว็บเดิม)</a></p>
+  </div>
 </main>
 
 <div id="site-footer"></div>
